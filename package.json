@@ -1,0 +1,37 @@
+{
+  "name": "punyutility",
+  "version": "0.0.1",
+  "description": "Small size JavaScript utilities library",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "test": "npm run test",
+    "rollup": "rollup -c --bundleConfigAsCjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhisekdutta507/punyutility.git#readme"
+  },
+  "keywords": [
+    "Utility",
+    "JavaScript",
+    "Library"
+  ],
+  "author": "Abhisek Dutta",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/abhisekdutta507/punyutility/issues"
+  },
+  "homepage": "https://github.com/abhisekdutta507/punyutility/tree/readme#readme",
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.6",
+    "@rollup/plugin-node-resolve": "^16.0.1",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.1.4",
+    "rollup-plugin-dts": "^6.2.3",
+    "rollup-plugin-peer-deps-external": "^2.2.4",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.2"
+  }
+}
