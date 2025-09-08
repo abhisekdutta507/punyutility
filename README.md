@@ -1,4 +1,4 @@
-# Puny Utility v0.0.2
+# Puny Utility v1.0.0
 
 A simple library to make coding life easy. It is light weight & do not make your project heavy.
 
