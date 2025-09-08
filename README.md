@@ -123,6 +123,7 @@ time("07-18-2024");
 time("7/18/2024");    // mm/dd/yyyy
 time("07/18/2024");
 time(1757324387458);  // milliseconds
+time(new Date());     // date
 ```
 
 The output will be:
