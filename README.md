@@ -3,12 +3,16 @@
 A simple library to make coding life easy. It is light weight & do not make your project heavy.
 
   * [sum](#sum)
+  * [multiply](#multiply)
+  * [capitalize](#capitalize)
   * [randomNumber](#randomnumber)
   * [randomString](#randomstring)
-  * [detectFileType](#detectfiletype)
-  * [cloneDeep](#clonedeep)
-  * [flatten](#flatten)
   * [time](#time)
+  * [detectFileType](#detectfiletype)
+  * [hasAInB](#hasainb)
+  * [cloneDeep](#clonedeep)
+  * [filter](#filter)
+  * [flatten](#flatten)
   * [groupBy](#groupby)
   * [sortBy](#sortby)
   * [numericOrNull](#numericornull)
@@ -29,6 +33,30 @@ const s = sum(1, 2, 3, 4);      // 10
 // or
 
 const s = sum(...[1, 2, 3, 4]); // 10
+```
+
+### multiply
+
+Find multiplication on n numbers.
+
+```ts
+import { multiply } from "punyutility";
+
+const s = multiply(2, 3, 4);    // 24
+
+// or
+
+const s = sum(...[2, 3, 4]);    // 24
+```
+
+### capitalize
+
+Capitalize the 1st letter of the argument.
+
+```ts
+import { capitalize } from "punyutility";
+
+const s = capitalize("my name is coder"); // My name is coder
 ```
 
 ### randomNumber
@@ -65,6 +93,53 @@ randomString(10); // O1YrojMtjd
 randomString(10); // wwJzClgolN
 ```
 
+### time
+
+A simple native time object returns the date and time in 24 hours format. No extra 3rd party library.
+
+```ts
+time(new Date());
+```
+
+Sample ouput:
+
+```shell
+{
+  day: 'Monday',
+  month: 'September',
+  date: 8,
+  year: 2025,
+  hours: 15,
+  minutes: 4,
+  seconds: 16
+}
+```
+
+Allowed argument types,
+
+```ts
+time("7-18-2024");    // mm-dd-yyyy
+time("07-18-2024");
+time("7/18/2024");    // mm/dd/yyyy
+time("07/18/2024");
+time(1757324387458);  // milliseconds
+time(new Date());     // date
+```
+
+The output will be:
+
+```shell
+{
+  day: 'Thursday',
+  month: 'July',
+  date: 18,
+  year: 2024,
+  hours: 0,
+  minutes: 0,
+  seconds: 0
+}
+```
+
 ### detectFileType
 
 Understand the file type by the base64 string. Helps render the file icon when rendering on the UI.
@@ -76,6 +151,28 @@ import { detectFileType } from "punyutility";
  * @description pass the base64 string as argument.
  */
 detectFileType("iVBORw0KGgo..."); // png
+```
+
+### hasAInB
+
+Compares 2 objects and returns either true or false.
+
+```ts
+import { hasAInB } from "punyutility";
+
+hasAInB({}, {}); // true
+
+// or
+
+hasAInB({ name: "Raju Das", age: 18 }, { name: "Raju Das" }); // false
+
+// or
+
+hasAInB({ name: "Raju Das", age: 18 }, { name: "Raju Das", age: 1 }) // false
+
+// or
+
+hasAInB({ name: "Raju Das", age: 18 }, { name: "Raju Das", age: 18 }) // true
 ```
 
 ### cloneDeep
@@ -102,6 +199,37 @@ itemB.address.state = "Maharashtra";
 
 itemA.getAddress(); // Kolkata, West Bengal
 itemB.getAddress(); // Mumbai, Maharashtra
+```
+
+### filter
+
+Filter an array of objects.
+
+```ts
+import { filter } from "punyutility";
+
+interface Student {
+  fName: string;
+  lName: string;
+  age: number;
+  subjects: string[];
+};
+
+const students: Student[] = [
+  { fName: "Raju", lName: "Biswas", age: 14, subjects: ["Math", "Physics"] },
+  { fName: "Swapna", lName: "Halder", age: 15, subjects: ["Math"] },
+  { fName: "Surojit", lName: "Sen", age: 14, subjects: ["Physics"] },
+];
+
+filter(students, { age: 14 });
+```
+
+Output will be:
+
+```shell
+[
+  { fName: 'Surojit', lName: 'Sen', age: 14, subjects: [ 'Physics' ] }
+]
 ```
 
 ### flatten
@@ -205,52 +333,6 @@ The output will be,
   { name: 'Kushal', roll: 12, class: 9 },
   { name: 'Sanjeev', roll: 13, class: 9 }
 ]
-```
-
-### time
-
-A simple native time object returns the date and time in 24 hours format. No extra 3rd party library.
-
-```ts
-time(new Date());
-```
-
-Sample ouput:
-
-```shell
-{
-  day: 'Monday',
-  month: 'September',
-  date: 8,
-  year: 2025,
-  hours: 15,
-  minutes: 4,
-  seconds: 16
-}
-```
-
-Allowed argument types,
-
-```ts
-time("7-18-2024");    // mm-dd-yyyy
-time("07-18-2024");
-time("7/18/2024");    // mm/dd/yyyy
-time("07/18/2024");
-time(1757324387458);  // milliseconds
-```
-
-The output will be:
-
-```shell
-{
-  day: 'Thursday',
-  month: 'July',
-  date: 18,
-  year: 2024,
-  hours: 0,
-  minutes: 0,
-  seconds: 0
-}
 ```
 
 ### groupBy
@@ -466,7 +548,7 @@ Pay close attention to the arguments,
   * 1st - The `list` (required).
   * 2nd - A `field` present in the list objects (required).
   * 3rd - The `typeof the field`. Presented using `enum FieldType` (required).
-  * 4th - The `sorting order`. Presented using `enum SortOrder`.
+  * 4th - The `sorting order`. Presented using `enum SortOrder` (required).
 
 The output will look like `Student[]`.
 
