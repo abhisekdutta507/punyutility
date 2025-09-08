@@ -55,7 +55,9 @@ export function detectFileType(base64: string) {
   return ''; // default if unknown
 }
 
-export function flatten<O>(items: O[]): O[] {
+type MultiArray<O> = (O | MultiArray<O>)[];
+
+export function flatten<O>(items: MultiArray<O>): O[] {
   try {
     if (items.length === 0) {
       return [];
@@ -83,14 +85,14 @@ function createCollection<T, O>(): Map<T, O[]> {
 
 type GroupKeyType = number | string | boolean;
 
-export function groupBy<O extends { [key: string]: GroupKeyType }>(rows: O[], key: string) {
+export function groupBy<O, K extends keyof O>(rows: O[], key: K) {
   let groupCollection = createCollection<GroupKeyType, O>();
   let groups: [GroupKeyType, O[]][] = [];
 
   try {
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
-      const target: GroupKeyType = row[key];
+      const target: GroupKeyType = row[key] as GroupKeyType;
 
       if (!groupCollection.has(target)) {
         groupCollection.set(target, []);
@@ -122,13 +124,12 @@ export function randomString(length: number): string {
   return result;
 };
 
-type DateType = number | string | Date;
+export type DateType = number | string | Date;
 
 export enum FieldType {
   numeric = "numeric",
   string = "string",
   date = "date",
-  jsx = "jsx",
   boolean = "boolean"
 }
 
@@ -137,7 +138,7 @@ export enum SortOrder {
   desc = "desc"
 }
 
-export function sortBy<O extends { [key: string]: unknown }>(rows: O[], key: string, fieldType: FieldType, order: SortOrder): O[] {
+export function sortBy<O, K extends keyof O>(rows: O[], key: K, fieldType: FieldType, order: SortOrder): O[] {
   try {
     switch (fieldType) {
       case FieldType.numeric: {
@@ -240,13 +241,15 @@ export function time(d: DateType) {
     const year = _da.getFullYear();
     const hours = _da.getHours();
     const minutes = _da.getMinutes();
+    const seconds = _da.getSeconds();
     return {
       day,
       month,
       date,
       year,
       hours,
-      minutes
+      minutes,
+      seconds,
     };
   } catch (e) {
     return {};

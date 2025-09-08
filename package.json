@@ -1,6 +1,6 @@
 {
   "name": "punyutility",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Small size JavaScript utilities library",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -15,15 +15,14 @@
   },
   "keywords": [
     "Utility",
-    "JavaScript",
-    "Library"
+    "JavaScript Library"
   ],
   "author": "Abhisek Dutta",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/abhisekdutta507/punyutility/issues"
   },
-  "homepage": "https://github.com/abhisekdutta507/punyutility/tree/readme#readme",
+  "homepage": "https://github.com/abhisekdutta507/punyutility/tree/main#readme",
   "devDependencies": {
     "@rollup/plugin-commonjs": "^28.0.6",
     "@rollup/plugin-node-resolve": "^16.0.1",
