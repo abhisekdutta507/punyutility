@@ -1,6 +1,10 @@
 declare function sum(...nums: number[]): number;
+declare function multiply(...nums: number[]): number;
+declare function capitalize(item: string): string;
 declare function cloneDeep<O>(obj: O): O;
 declare function detectFileType(base64: string): string;
+declare function hasAInB<T>(objA: Partial<T>, objB: T): boolean;
+declare function filter<T>(items: T[], object: Partial<T>): T[];
 type MultiArray<O> = (O | MultiArray<O>)[];
 declare function flatten<O>(items: MultiArray<O>): O[];
 type GroupKeyType = number | string | boolean;
@@ -12,7 +16,7 @@ declare function randomNumber(min: number, max: number): number;
 declare function randomString(length: number): string;
 type DateType = number | string | Date;
 declare enum FieldType {
-    numeric = "numeric",
+    number = "number",
     string = "string",
     date = "date",
     boolean = "boolean"
@@ -21,7 +25,7 @@ declare enum SortOrder {
     asc = "asc",
     desc = "desc"
 }
-declare function sortBy<O, K extends keyof O>(rows: O[], key: K, fieldType: FieldType, order: SortOrder): O[];
+declare function sortBy<O, K extends keyof O>(rows: O[], key: K, fieldType: FieldType, order?: SortOrder): O[];
 declare function time(d: DateType): {
     day: string | undefined;
     month: string | undefined;
@@ -41,5 +45,5 @@ declare function time(d: DateType): {
 };
 declare function numericOrNull(value: any): number | null;
 
-export { FieldType, SortOrder, cloneDeep, detectFileType, flatten, groupBy, numericOrNull, randomNumber, randomString, sortBy, sum, time };
+export { FieldType, SortOrder, capitalize, cloneDeep, detectFileType, filter, flatten, groupBy, hasAInB, multiply, numericOrNull, randomNumber, randomString, sortBy, sum, time };
 export type { DateType };

@@ -569,3 +569,29 @@ numericOrNull("8.07");    // 8.07
 
 numericOrNull(undefined); // null
 ```
+
+## Publish
+
+Let's generate the build file,
+
+```sh
+npm run rollup
+```
+
+Increase the version count,
+
+- [package.json](./package.json)
+- [package-lock.json](./package-lock.json)
+- [README.md](./README.md)
+
+You must be logged in on [npm](https://www.npmjs.com/). Then run,
+
+```sh
+npm publish --access private
+```
+
+If publishing public plugins use,
+
+```sh
+npm publish --access public
+```
