@@ -9,6 +9,32 @@ export function sum(...nums: number[]): number {
   }
 }
 
+export function multiply(...nums: number[]): number {
+  try {
+    return nums.reduce(
+      (previousValue: number, currentValue: number) => previousValue * currentValue,
+      0,
+    );
+  } catch (e) {
+    return 0;
+  }
+}
+
+export function capitalize(item: string): string {
+  try {
+    if (!item?.length) {
+      return item;
+    }
+
+    let fL = item.slice(0,1);
+    let otherL = item.slice(1);
+    let capitalized = `${fL.toUpperCase()}${otherL}`;
+    return capitalized;
+  } catch (e) {
+    return item;
+  }
+}
+
 export function cloneDeep<O>(obj: O): O {
   try {
     if (obj === null || typeof obj !== "object") {
@@ -53,6 +79,43 @@ export function detectFileType(base64: string) {
   }
   
   return ''; // default if unknown
+}
+
+export function hasAInB<T>(objA: Partial<T>, objB: T): boolean {
+  try {
+    const keysA = Object.keys(objA) as (keyof T)[];
+    for (let key of keysA) {
+      if (!objA?.hasOwnProperty(key)) {
+        return false;
+      }
+
+      if (!objB?.hasOwnProperty(key)) {
+        return false;
+      }
+
+      if (objA[key] !== objB[key]) {
+        return false;
+      }
+    }
+
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+export function filter<T>(items: T[], object: Partial<T>): T[] {
+  try {
+    const filtered: T[] = [];
+    for (let item of items) {
+      if (hasAInB(object, item)) {
+        filtered.push(item);
+      }
+    }
+    return filtered; 
+  } catch (e) {
+    return [];
+  }
 }
 
 type MultiArray<O> = (O | MultiArray<O>)[];
@@ -127,7 +190,7 @@ export function randomString(length: number): string {
 export type DateType = number | string | Date;
 
 export enum FieldType {
-  numeric = "numeric",
+  number = "number",
   string = "string",
   date = "date",
   boolean = "boolean"
@@ -138,10 +201,10 @@ export enum SortOrder {
   desc = "desc"
 }
 
-export function sortBy<O, K extends keyof O>(rows: O[], key: K, fieldType: FieldType, order: SortOrder): O[] {
+export function sortBy<O, K extends keyof O>(rows: O[], key: K, fieldType: FieldType, order: SortOrder = SortOrder.asc): O[] {
   try {
     switch (fieldType) {
-      case FieldType.numeric: {
+      case FieldType.number: {
         return rows.sort((a: O, b: O) => {
           const x = (a[key] || 0) as number;
           const y = (b[key] || 0) as number;
