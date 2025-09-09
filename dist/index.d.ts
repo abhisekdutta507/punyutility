@@ -1,6 +1,7 @@
 declare function sum(...nums: number[]): number;
 declare function multiply(...nums: number[]): number;
 declare function capitalize(item: string): string;
+declare function startCase(sentence: string): string;
 declare function cloneDeep<O>(obj: O): O;
 declare function detectFileType(base64: string): string;
 declare function hasAInB<T>(objA: Partial<T>, objB: T): boolean;
@@ -45,5 +46,5 @@ declare function time(d: DateType): {
 };
 declare function numericOrNull(value: any): number | null;
 
-export { FieldType, SortOrder, capitalize, cloneDeep, detectFileType, filter, flatten, groupBy, hasAInB, multiply, numericOrNull, randomNumber, randomString, sortBy, sum, time };
+export { FieldType, SortOrder, capitalize, cloneDeep, detectFileType, filter, flatten, groupBy, hasAInB, multiply, numericOrNull, randomNumber, randomString, sortBy, startCase, sum, time };
 export type { DateType };
