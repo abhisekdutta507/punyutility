@@ -1,21 +1,29 @@
-# Puny Utility v1.0.0
+# Puny Utility v1.0.1
 
 A simple library to make coding life easy. It is light weight & do not make your project heavy.
 
-  * [sum](#sum)
-  * [multiply](#multiply)
-  * [capitalize](#capitalize)
-  * [randomNumber](#randomnumber)
-  * [randomString](#randomstring)
-  * [time](#time)
-  * [detectFileType](#detectfiletype)
-  * [hasAInB](#hasainb)
-  * [cloneDeep](#clonedeep)
-  * [filter](#filter)
-  * [flatten](#flatten)
-  * [groupBy](#groupby)
-  * [sortBy](#sortby)
-  * [numericOrNull](#numericornull)
+  * Math
+    * [sum](#sum)
+    * [multiply](#multiply)
+  * String
+    * [capitalize](#capitalize)
+    * [startCase](#startcase)
+  * Number
+    * [numericOrNull](#numericornull)
+  * Date
+    * [time](#time)
+  * Object
+    * [hasAInB](#hasainb)
+    * [cloneDeep](#clonedeep)
+  * Array
+    * [filter](#filter)
+    * [flatten](#flatten)
+    * [groupBy](#groupby)
+    * [sortBy](#sortby)
+  * Utility
+    * [randomNumber](#randomnumber)
+    * [randomString](#randomstring)
+    * [detectFileType](#detectfiletype)
 
 ## Documentation
 
@@ -42,11 +50,11 @@ Find multiplication on n numbers.
 ```ts
 import { multiply } from "punyutility";
 
-const s = multiply(2, 3, 4);    // 24
+const s = multiply(2, 3, 4);      // 24
 
 // or
 
-const s = sum(...[2, 3, 4]);    // 24
+const s = multiply(...[2, 3, 4]); // 24
 ```
 
 ### capitalize
@@ -57,6 +65,15 @@ Capitalize the 1st letter of the argument.
 import { capitalize } from "punyutility";
 
 const s = capitalize("my name is coder"); // My name is coder
+```
+
+### startCase
+
+Capitalize the 1st letter of each word in the argument.
+
+```ts
+import { startCase } from "punyutility";
+const s = startCase("my name is coder"); // My Name Is Coder
 ```
 
 ### randomNumber
@@ -164,11 +181,11 @@ hasAInB({}, {}); // true
 
 // or
 
-hasAInB({ name: "Raju Das", age: 18 }, { name: "Raju Das" }); // false
+hasAInB({ name: "Raju Das", age: 18 }, { name: "Raju Das" });         // false
 
 // or
 
-hasAInB({ name: "Raju Das", age: 18 }, { name: "Raju Das", age: 1 }) // false
+hasAInB({ name: "Raju Das", age: 18 }, { name: "Raju Das", age: 1 })  // false
 
 // or
 
@@ -269,49 +286,17 @@ interface Student {
 type StudentMultiArray = (Student | StudentMultiArray)[];
 
 const students: StudentMultiArray = [
-  {
-    name: "Rahul",
-    roll: 6,
-    class: 9,
-  },
-  {
-    name: "Ana",
-    roll: 7,
-    class: 9,
-  },
+  { name: "Rahul", roll: 6, class: 9 },
+  { name: "Ana", roll: 7, class: 9 },
   [
-    {
-      name: "Sujoy",
-      roll: 8,
-      class: 9,
-    },
-    {
-      name: "Purohit",
-      roll: 9,
-      class: 9,
-    },
+    { name: "Sujoy", roll: 8, class: 9 },
+    { name: "Purohit", roll: 9, class: 9 },
     [
-      {
-        name: "Swapna",
-        roll: 10,
-        class: 9,
-      },
+      { name: "Swapna", roll: 10, class: 9 },
       [
-        {
-          name: "Rishav",
-          roll: 11,
-          class: 9,
-        },
-        {
-          name: "Kushal",
-          roll: 12,
-          class: 9,
-        },
-        {
-          name: "Sanjeev",
-          roll: 13,
-          class: 9,
-        }
+        { name: "Rishav", roll: 11, class: 9 },
+        { name: "Kushal", roll: 12, class: 9 },
+        { name: "Sanjeev", roll: 13, class: 9 }
       ]
     ]
   ]
@@ -353,32 +338,17 @@ const students: Student[] = [
   { fName: "Ana", lName: "Dutta", roll: 7, class: 9, hasPickAndDrop: true },
   { fName: "Sujoy", lName: "Mishra", roll: 8, class: 9, hasPickAndDrop: false },
   { fName: "Purohit", lName: "Saha", roll: 9, class: 10, hasPickAndDrop: true },
-  {
-    fName: "Swapna",
-    lName: "Halder",
-    roll: 10,
-    class: 9,
-    hasPickAndDrop: false,
-  },
+  { fName: "Swapna", lName: "Halder", roll: 10, class: 9, hasPickAndDrop: false },
   { fName: "Rishav", lName: "Sharma", roll: 11, class: 9, hasPickAndDrop: true },
   { fName: "Kushal", lName: "Paul", roll: 12, class: 10, hasPickAndDrop: true },
-  {
-    fName: "Sanjeev",
-    lName: "Dutta",
-    roll: 13,
-    class: 10,
-    hasPickAndDrop: true,
-  },
+  { fName: "Sanjeev", lName: "Dutta", roll: 13, class: 10, hasPickAndDrop: true },
 ];
 ```
 
 We want to group the students by the `hasPickAndDrop` attribute,
 
 ```ts
-const { groups, groupCollection } = groupBy<Student, "hasPickAndDrop">(
-  students,
-  "hasPickAndDrop"
-);
+const { groups, groupCollection } = groupBy<Student, "hasPickAndDrop">(students, "hasPickAndDrop");
 ```
 
 The `groups` will be a 2D array.
@@ -391,23 +361,11 @@ The `groups` will be a 2D array.
     { fName: "Purohit", lName: "Saha", roll: 9, class: 10, hasPickAndDrop: true },
     { fName: "Rishav", lName: "Sharma", roll: 11, class: 9, hasPickAndDrop: true },
     { fName: "Kushal", lName: "Paul", roll: 12, class: 10, hasPickAndDrop: true },
-    {
-      fName: "Sanjeev",
-      lName: "Dutta",
-      roll: 13,
-      class: 10,
-      hasPickAndDrop: true,
-    },
+    { fName: "Sanjeev", lName: "Dutta", roll: 13, class: 10, hasPickAndDrop: true },
   ]],
   [false, [
     { fName: "Sujoy", lName: "Mishra", roll: 8, class: 9, hasPickAndDrop: false },
-    {
-      fName: "Swapna",
-      lName: "Halder",
-      roll: 10,
-      class: 9,
-      hasPickAndDrop: false,
-    },
+    { fName: "Swapna", lName: "Halder", roll: 10, class: 9, hasPickAndDrop: false },
   ]]
 ]
 ```
@@ -422,23 +380,11 @@ const groupCollection = new Map([
     { fName: "Purohit", lName: "Saha", roll: 9, class: 10, hasPickAndDrop: true },
     { fName: "Rishav", lName: "Sharma", roll: 11, class: 9, hasPickAndDrop: true },
     { fName: "Kushal", lName: "Paul", roll: 12, class: 10, hasPickAndDrop: true },
-    {
-      fName: "Sanjeev",
-      lName: "Dutta",
-      roll: 13,
-      class: 10,
-      hasPickAndDrop: true,
-    },
+    { fName: "Sanjeev", lName: "Dutta", roll: 13, class: 10, hasPickAndDrop: true },
   ]],
   [false, [
     { fName: "Sujoy", lName: "Mishra", roll: 8, class: 9, hasPickAndDrop: false },
-    {
-      fName: "Swapna",
-      lName: "Halder",
-      roll: 10,
-      class: 9,
-      hasPickAndDrop: false,
-    },
+    { fName: "Swapna", lName: "Halder", roll: 10, class: 9, hasPickAndDrop: false },
   ]]
 ]);
 
@@ -450,13 +396,7 @@ List of students who do not need pick and drop.
 ```shell
 [
   { fName: "Sujoy", lName: "Mishra", roll: 8, class: 9, hasPickAndDrop: false },
-  {
-    fName: "Swapna",
-    lName: "Halder",
-    roll: 10,
-    class: 9,
-    hasPickAndDrop: false,
-  },
+  { fName: "Swapna", lName: "Halder", roll: 10, class: 9, hasPickAndDrop: false },
 ]
 ```
 
@@ -478,48 +418,12 @@ interface Student {
 }
 
 const students: Student[] = [
-  {
-    name: "Ajay Sahu",
-    roll: 10,
-    marks: 86,
-    hasOptionalSubject: true,
-    joiningDate: "09/01/2025"
-  },
-  {
-    name: "Suraj Verma",
-    roll: 11,
-    marks: 78,
-    hasOptionalSubject: true,
-    joiningDate: "09/02/2025"
-  },
-  {
-    name: "Keya Sharma",
-    roll: 12,
-    marks: 91,
-    hasOptionalSubject: true,
-    joiningDate: new Date("08/30/2025")
-  },
-  {
-    name: "Ankita Kundu",
-    roll: 13,
-    marks: 79,
-    hasOptionalSubject: false,
-    joiningDate: "08/27/2025"
-  },
-  {
-    name: "Navin Reddy",
-    roll: 14,
-    marks: 82,
-    hasOptionalSubject: false,
-    joiningDate: "09-02-2025"
-  },
-  {
-    name: "Lalith Choudhary",
-    roll: 15,
-    marks: 83,
-    hasOptionalSubject: true,
-    joiningDate: new Date("09-03-2025")
-  }
+  { name: "Ajay Sahu", roll: 10, marks: 86, hasOptionalSubject: true, joiningDate: "09/01/2025" },
+  { name: "Suraj Verma", roll: 11, marks: 78, hasOptionalSubject: true, joiningDate: "09/02/2025" },
+  { name: "Keya Sharma", roll: 12, marks: 91, hasOptionalSubject: true, joiningDate: new Date("08/30/2025") },
+  { name: "Ankita Kundu", roll: 13, marks: 79, hasOptionalSubject: false, joiningDate: "08/27/2025" },
+  { name: "Navin Reddy", roll: 14, marks: 82, hasOptionalSubject: false, joiningDate: "09-02-2025" },
+  { name: "Lalith Choudhary", roll: 15, marks: 83, hasOptionalSubject: true, joiningDate: new Date("09-03-2025") }
 ];
 ```
 
@@ -528,11 +432,11 @@ We will sort them by their marks (`number`), name (`string`), hasOptionalSubject
 ```ts
 import { DateType, FieldType, SortOrder, sortBy } from "punyutility";
 
-sortBy<Student, "marks">(students, "marks", FieldType.numeric, SortOrder.desc);
+sortBy<Student, "marks">(students, "marks", FieldType.number, SortOrder.desc);
 
 // or
 
-sortBy<Student, "name">(students, "name", FieldType.string, SortOrder.asc);
+sortBy<Student, "name">(students, "name", FieldType.string);
 
 // or
 
@@ -548,7 +452,7 @@ Pay close attention to the arguments,
   * 1st - The `list` (required).
   * 2nd - A `field` present in the list objects (required).
   * 3rd - The `typeof the field`. Presented using `enum FieldType` (required).
-  * 4th - The `sorting order`. Presented using `enum SortOrder` (required).
+  * 4th - The `sorting order`. Presented using `enum SortOrder`. Default value is `SortOrder.asc`.
 
 The output will look like `Student[]`.
 

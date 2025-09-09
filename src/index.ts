@@ -35,6 +35,18 @@ export function capitalize(item: string): string {
   }
 }
 
+export function startCase(sentence: string): string {
+  try {
+    let words = sentence.split(" ");
+    for (let i = 0; i < words.length; i++) {
+      words[i] = capitalize(words[i]);
+    }
+    return words.join(" ");
+  } catch (e) {
+    return sentence;
+  }
+}
+
 export function cloneDeep<O>(obj: O): O {
   try {
     if (obj === null || typeof obj !== "object") {
